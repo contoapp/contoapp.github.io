@@ -3,26 +3,257 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conto: workouts and food, on iPhone and Apple Watch</title>
-<meta name="description" content="Log your workouts from your wrist and your food in a few seconds. No account and no tracking.">
-<meta name="color-scheme" content="light dark">
+<title>Conto: training and macros in one free, private app</title>
+<meta name="description" content="Training and macros in one free, private app for iPhone and Apple Watch. No subscription, no account, no tracking.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2f2f7">
+<meta property="og:title" content="Conto. Everything counts.">
+<meta property="og:description" content="Training and macros in one free, private app for iPhone and Apple Watch.">
+<meta property="og:image" content="https://contoapp.github.io/media/share.png">
+<meta property="og:url" content="https://contoapp.github.io/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="conto-c.svg">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="media/figtree.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="landing.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'live'</script>
+<script src="media/parts.js" defer></script>
+<script src="landing.js" defer></script>
 </head>
 <body>
-<header><a class="home" href="./"><img src="conto-c.svg" alt="" width="36" height="36"><svg class="word" role="img" aria-label="Conto" width="55" height="15"><use href="conto-word.svg#w"/></svg></a><nav><a href="support/">Support</a><a href="privacy/">Privacy</a><a href="moving-from-motra/">Moving from Motra</a></nav></header>
+<header><a class="home" href="./"><i class="c" aria-hidden="true"></i><svg class="word" role="img" aria-label="Conto" width="66" height="18"><use href="conto-word.svg#w"/></svg></a>
+<nav aria-label="Help"><a href="support/">Support</a></nav></header>
+
 <main>
-<h1><svg class="word" role="img" aria-label="Conto" width="118" height="32"><use href="conto-word.svg#w"/></svg></h1>
-<p class="lead">Everything counts.</p>
-<p>Conto keeps your workouts and what you eat in one place, on iPhone and Apple Watch. Log sets from your wrist and food in a few seconds, then see how your training, food and weight move together.</p>
-<p>It's free, with no subscription, no account and no tracking.</p>
-<section class="card">
-<a class="row" href="support/"><b>Support</b><span>Common questions, and how to reach me</span></a>
-<a class="row" href="privacy/"><b>Privacy</b><span>What Conto keeps, and the two things that go online</span></a>
-<a class="row" href="moving-from-motra/"><b>Moving from Motra</b><span>Bring your workout history with you</span></a>
+<nav class="chapters" aria-label="On this page"><div><a href="#workouts">Workouts</a><a href="#watch">Apple Watch</a><a href="#food">Food</a><a href="#progress">Progress</a><a href="#privacy">Price and privacy</a><a href="#questions">Questions</a></div></nav>
+
+<section class="first light" data-scene="join">
+<canvas aria-hidden="true"></canvas>
+<div class="split">
+<div class="words"><h1><span>Training and macros.</span> <span>One free, private app.</span></h1>
+<p class="lead">Log your workouts and your food in one place, on iPhone and Apple Watch. <b>No subscription, no account, no tracking.</b> Your log stays on your devices, and in any backups you make.</p>
+<p class="soon" data-box><i aria-hidden="true"></i>Coming soon to the App Store</p></div>
+<div class="pair"><div class="phone"><img src="media/phone-today.avif" width="780" height="1606" alt="Conto’s Today page on iPhone: calories, protein, fat and carbs, then the next workout and the week so far."></div>
+<div class="watch"><img src="media/watch.avif" width="840" height="1368" alt="A workout on Apple Watch: Barbell Back Squat, 225 lb, 5 reps."></div>
+<div class="duo"><img src="media/phone-duo.avif" width="860" height="1200" alt="Conto’s Progress page on a folded iPhone Duo: the month’s headline, The work is paying off, with 20 workouts and 15 new records."></div></div>
+</div>
 </section>
-<p class="small">Conto needs an iPhone with iOS 27. The Watch app is optional and needs watchOS 27.</p>
+
+<section class="wall" data-scene="wall">
+<div class="pin">
+<canvas aria-hidden="true"></canvas>
+<div class="tags" aria-hidden="true"></div>
+<div class="hero">
+<h2>Everything counts.</h2>
+<p>Every squat, every swim, every bike ride.</p>
+</div>
+<div class="all">
+<h2>288 exercises. <br>All in Conto.</h2>
+<p>Each one has its own moving picture, so you know it at a glance. <span class="which" aria-hidden="true"></span></p>
+</div>
+</div>
+</section>
+
+<section class="choose light" data-scene="choose">
+<canvas aria-hidden="true"></canvas>
+<div class="split">
+<div class="words"><h2>Only need one? Turn the other off.</h2>
+<div class="switches"><label class="switch"><span>Training</span><input type="checkbox" role="switch" name="training" checked><i aria-hidden="true"></i></label>
+<label class="switch"><span>Nutrition</span><input type="checkbox" role="switch" name="nutrition" checked><i aria-hidden="true"></i></label></div>
+<p class="note" aria-live="polite"><span class="both">Go on, try one.</span><span class="no-nutrition">Now it’s a workout log. Your food is hidden, not deleted.</span><span class="no-training">Now it’s a food log. Your workouts are hidden, not deleted.</span></p></div>
+<div class="phone"><img src="media/phone-today.avif" width="780" height="1606" loading="lazy" alt="Conto’s Today page, with calories and macros above the next workout.">
+<img class="screen no-nutrition" src="media/screen-training.avif" width="714" height="1552" loading="lazy" alt=""><img class="screen no-training" src="media/screen-food.avif" width="714" height="1552" loading="lazy" alt=""></div>
+</div>
+</section>
+
+<section class="say white">
+<p>You already do the hard part. <b>Conto keeps track of it.</b> Log a set from your wrist and lunch in a few seconds, then see how your training, your food and your weight move together.</p>
+</section>
+
+<div class="chapter" id="workouts">
+<section class="intro white">
+<p class="label red">Workouts</p>
+<h2>Pick up where you left off.</h2>
+<p class="lead">Start a routine and <b>every set is already filled in, with last time right above it.</b> There’s no scrolling back to find out what you squatted on Tuesday. Load the bar and go.</p>
+</section>
+
+<section class="set white" data-scene="set">
+<div class="pin split">
+<div class="steps">
+<div class="step on"><h3>See what you did last time.</h3><p>You did 5 reps at 225 lb last workout. It says so under the exercise’s name, and today’s set is ready below it.</p></div>
+<div class="step"><h3>Tap once. Rest starts by itself.</h3><p>Did more this time? Change the number first, then tap Complete set. The timer counts down, and your next set is ready when it’s done.</p></div>
+</div>
+<div class="phone"><img src="media/phone-set.avif" width="780" height="1608" alt="Conto during a workout: Barbell Back Squat, 225 lb for 5 reps, with a Complete set button.">
+<video muted playsinline preload="none" src="media/set.mp4" aria-hidden="true" tabindex="-1"></video></div>
+</div>
+</section>
+
+<section class="medal black" data-scene="medal">
+<div class="pin">
+<canvas aria-hidden="true"></canvas>
+<div class="words"><h2>New record.</h2><p>225 lb was your best squat. Today you did 230, and Conto noticed. <b>It remembers your best lifts, so you don’t have to.</b></p></div>
+</div>
+</section>
+
+<section class="more white">
+<h2>However you train.</h2>
+<ul class="cards">
+<li><div class="tile pick" role="img" aria-label="Suggest exercises, with Full body, 30 minutes and Dumbbells chosen."><div><span>Upper body</span><span class="on">Full body</span><span>Lower body</span><span>Chest</span></div><div><span class="on">30 min</span><span>45 min</span><span>60 min</span><span>75 min</span></div><div><span>Anything</span><span class="on">Dumbbells</span><span>Bench</span><span>Bands</span><span>Cables</span></div></div>
+<p><b>Not sure what to do today?</b> Choose the muscles, how long you have and what equipment is around. Conto suggests the exercises, and you can change any of them before you save.</p></li>
+<li><div class="tile" data-scene="figures" data-names="Dumbbell Goblet Squat,Dumbbell Lateral Raise,Dumbbell Floor Press"><canvas aria-hidden="true"></canvas></div>
+<p><b>Only have dumbbells? That’s fine.</b> Tell Conto what you train with, and the exercises you can do come first. There are ready-made routines for the gym and for home.</p></li>
+<li><div class="tile time red" role="img" aria-label="Push usually takes 50 minutes: one dot for each."><div><span>Push, usually</span><b>50<small>min</small></b></div><i></i></div>
+<p><b>Know how long it’ll take.</b> Conto learns how long your workouts usually run, so you can tell whether push day will fit in before dinner.</p></li>
+<li><div class="tile" data-scene="figures" data-names="Pull-Up,Push-Up"><canvas aria-hidden="true"></canvas></div>
+<p><b>Every kind of set.</b> Put two exercises together as a superset. Add warm-ups, drop sets and timed holds. Work in pounds or kilograms.</p></li>
+</ul>
+</section>
+</div>
+
+<div class="chapter" id="watch">
+<section class="wrist black" data-scene="clip">
+<div class="intro">
+<p class="label">Apple Watch</p>
+<h2>Leave your phone in your bag.</h2>
+<p class="lead"><b>The whole workout runs on your wrist,</b> even with your iPhone nowhere near. When it’s time to lift again, your Watch taps back.</p>
+</div>
+<ul class="wrists">
+<li><div class="watch"><img src="media/watch.avif" width="840" height="1368" loading="lazy" alt="Barbell Back Squat, 225 lb, 5 reps and a Complete set button.">
+<video muted playsinline loop preload="none" src="media/watch.mp4" aria-hidden="true" tabindex="-1"></video></div>
+<p><b>Change the weight, then tap</b> when the set’s done. Rest starts by itself.</p></li>
+<li><div class="watch"><img src="media/watch-full.avif" width="840" height="1368" loading="lazy" alt="The full workout on Apple Watch: Legs, 3 of 17 sets done, with a trophy beside the squat at 230 lb."></div>
+<p><b>Turn the Crown down</b> for the full workout: what’s done, and what’s still to come.</p></li>
+<li><div class="watch"><img src="media/watch-data.avif" width="840" height="1368" loading="lazy" alt="The workout’s numbers on Apple Watch: time, heart rate, active calories, pounds lifted, and 3 of 17 sets."></div>
+<p><b>Turn the Crown up</b> for your time, heart rate, calories and how much you’ve lifted.</p></li>
+</ul>
+<p class="note">No Apple Watch? You can do all of it on iPhone too.</p>
+</section>
+</div>
+
+<div class="chapter" id="food">
+<section class="intro light">
+<p class="label green">Food</p>
+<h2>Log lunch before it gets cold.</h2>
+<p class="lead">Nobody keeps a food log that’s a chore. <b>Conto gets it down to a few seconds:</b> scan it, search for it, or tap something you had yesterday. Calories, protein, fat and carbs add up as you go.</p>
+</section>
+
+<section class="scan light" data-scene="scan">
+<div class="pin">
+<canvas aria-hidden="true"></canvas>
+<div class="food">
+<h3>Vanilla yogurt</h3>
+<dl>
+<div class="cal"><dt>cal</dt><dd>150</dd><i></i></div>
+<div class="pro"><dt>Protein</dt><dd>16 g</dd><i></i></div>
+<div class="fat"><dt>Fat</dt><dd>4 g</dd><i></i></div>
+<div class="car"><dt>Carbs</dt><dd>12 g</dd><i></i></div>
+</dl>
+</div>
+<div class="steps">
+<div class="step on ask"><h2>What’s in this?</h2></div>
+<div class="step"><h2>Scan it. Pick how much. Logged.</h2><p>Point your camera at the barcode, and the numbers fill themselves in.</p></div>
+</div>
+</div>
+</section>
+
+<section class="usual light" data-scene="clip">
+<div class="split flip">
+<div class="phone"><img src="media/phone-food.avif" width="780" height="1608" loading="lazy" alt="Conto’s Nutrition page: 457 of 2,300 calories, with rice and chicken ready to add.">
+<video muted playsinline loop preload="none" src="media/food.mp4" aria-hidden="true" tabindex="-1"></video></div>
+<div class="words"><h2>The usual? One tap.</h2><p class="lead">Most of what you eat, you’ve eaten before. <b>Your regulars wait under Quick add,</b> with the portion you had last time. Tap + and it’s in. Tapped the wrong one? Undo is right there.</p></div>
+</div>
+</section>
+
+<section class="more white">
+<h2>Everything else on your plate.</h2>
+<ul class="cards three">
+<li><div class="tile search" role="img" aria-label="Typing chick finds grilled chicken breast, chicken Caesar salad and canned chickpeas."><strong>chick</strong><div><div><span><b>Chick</b>en breast, grilled</span><em>281</em></div><div><span><b>Chick</b>en Caesar salad</span><em>406</em></div><div><span><b>Chick</b>peas, canned</span><em>143</em></div></div></div>
+<p><b>Type a few letters.</b> Your own foods come up first. After that, Conto looks through Open Food Facts, a free public database of packaged food.</p></li>
+<li><div class="tile label" role="img" aria-label="A nutrition label with four lines picked out: 230 calories, 8 g fat, 29 g carbohydrate, 11 g protein."><strong>Nutrition Facts</strong><div class="cal"><span>Calories</span><b>230</b></div><div class="fat"><span>Fat</span><b>8 g</b></div><div class="carbs"><span>Carbohydrate</span><b>29 g</b></div><div class="protein"><span>Protein</span><b>11 g</b></div></div>
+<p><b>No barcode? Read the label.</b> Point your iPhone at the nutrition facts, and Conto fills in the calories, protein, fat and carbs. Check them, then save.</p></li>
+<li><div class="tile target" role="img" aria-label="Daily targets: 2,300 calories, 165 g protein, 72 g fat, 248 g carbs."><div class="cal"><b>2,300</b><span>calories</span></div><div class="protein"><b>165</b><span>protein</span></div><div class="fat"><b>72</b><span>fat</span></div><div class="carbs"><b>248</b><span>carbs</span></div></div>
+<p><b>Targets that fit you.</b> Start with an estimate from your height, weight, age and activity. Or type in your own numbers.</p></li>
+</ul>
+</section>
+</div>
+
+<div class="chapter" id="progress">
+<section class="intro white">
+<p class="label grey">Progress</p>
+<h2>See the whole month, not just Monday.</h2>
+<p class="lead">One workout doesn’t tell you much, and neither does one weigh-in. <b>Conto puts your weeks and months together,</b> so you can see what’s changing and what isn’t.</p>
+</section>
+
+<section class="insight" data-scene="wave">
+<canvas aria-hidden="true"></canvas>
+<div class="words"><h2>The work is paying <b>off.</b></h2><p>You’ve set new bests on Barbell Back Squat, Bent-Over Barbell Row and 13 more in the last month.</p><p class="note">That’s Conto, after reading 20 workouts. Every week, month and year gets a headline of its own, worked out from what you logged.</p></div>
+</section>
+
+<section class="weight light" data-scene="weight">
+<div class="pin">
+<canvas aria-hidden="true"></canvas>
+<div class="ball one" aria-hidden="true"><span>Yesterday</span><b>177.4</b><span>lb</span></div>
+<div class="ball two" aria-hidden="true"><span>Today</span><b>178.4</b><span>lb</span></div>
+<div class="steps">
+<div class="step on"><h2>Up 1 lb since yesterday?</h2></div>
+<div class="step"><h2>Look at the month.</h2><p>Weight jumps around from one morning to the next. Conto draws the line through all of them, so you can tell a trend from a Tuesday.</p></div>
+</div>
+</div>
+</section>
+
+<section class="muscles light" data-scene="muscles">
+<canvas aria-hidden="true"></canvas>
+<div class="words"><h2>See what you trained.</h2><p class="lead"><b>The redder the muscle, the more sets it had.</b> Tap one to see the number, and spot what you’ve been skipping.</p></div>
+</section>
+
+<section class="more white">
+<h2>It adds up.</h2>
+<ul class="cards three">
+<li><div class="tile month" role="img" aria-label="20 workouts in a month: each day a dot, redder with more sets."><div class="tall"><b>20</b><span>workouts</span></div><div class="days"><i></i><i class="s2"></i><i class="s2"></i><i class="s2"></i><i class="s0"></i><i class="s2"></i><i class="s0"></i><i class="s2"></i><i class="s3"></i><i class="s0"></i><i class="s2"></i><i class="s2"></i><i class="s3"></i><i class="s2"></i><i class="s2"></i><i class="s0"></i><i class="s3"></i><i class="s2"></i><i class="s0"></i><i class="s2"></i><i class="s2"></i><i class="s0"></i><i class="s2"></i><i class="s0"></i><i class="s1"></i><i class="s3"></i><i class="s0"></i><i class="s2"></i><i class="s1"></i><i class="s0"></i><i class="today"></i></div></div>
+<p><b>Show up, and it shows.</b> Every day you train fills in a dot, and more sets make it redder. A good month looks like one.</p></li>
+<li><div class="tile strong" role="img" aria-label="Barbell Bench Press: an estimated one-rep max of 210 lb, up 12 lb, over a field of dots that rises."><img src="media/tile-strength.svg" width="365" height="170" loading="lazy" alt=""><div><span>Barbell Bench Press</span><b>210<small>lb</small></b><em>Est. 1RM · up 12 lb</em></div></div>
+<p><b>Stronger, in numbers.</b> Follow each exercise over a week, a month or a year, with an estimate of the most you could lift once.</p></li>
+<li><div class="tile best" role="img" aria-label="A gold medal for Barbell Back Squat: 225 lb on December 18."><img src="media/tile-medal.svg" width="220" height="208" loading="lazy" alt=""><div><span>Barbell Back Squat</span><b>225<small>lb</small></b><em>December 18</em></div></div>
+<p><b>Your best days, kept.</b> The heaviest weight, the most reps, the most lifted in a workout. Each one with the day you did it.</p></li>
+</ul>
+</section>
+</div>
+
+<div class="chapter" id="privacy">
+<section class="free black">
+<ul class="list"><li>Free.</li><li>No subscription.</li><li>No account.</li><li>No ads.</li><li>No tracking.</li></ul>
+<div class="columns">
+<p><b>Your log stays on your devices, and in any backups you make.</b> Conto has no server. When you search for a food online or scan a barcode, only that goes out, to Open Food Facts. Nothing from your log goes with it. <a href="privacy/">More about privacy</a></p>
+<p><b>Yours to keep.</b> Back up and restore whenever you like, or export your log and open your workouts in a spreadsheet.</p>
+<p><b>Bring your history.</b> Your old workouts can come with you from Motra or Apple Health. <a href="moving-from-motra/">Moving from Motra</a></p>
+<p><b>Good with Apple Health.</b> Conto asks when a feature first needs it, and says why. If you say no, it still works.</p>
+</div>
+</section>
+</div>
+
+<div class="chapter" id="questions">
+<section class="asks light">
+<h2>Good questions.</h2>
+<div>
+<details><summary>Do I need an Apple Watch?</summary><p>No. You can log everything on your iPhone. If you do have one, it runs your workouts on its own and sends them back to your iPhone.</p></details>
+<details><summary>What does it cost?</summary><p>Nothing. There’s no subscription, nothing to buy inside the app, and no ads.</p></details>
+<details><summary>Can I use it without a gym?</summary><p>Yes. Tell Conto what you have at home, even if that’s nothing. There are routines for dumbbells and for just your body weight.</p></details>
+<details><summary>Do I have to log food?</summary><p>No. Turn Nutrition off in Settings and Conto is a workout log. You can turn Training off instead, if food is all you’re here for.</p></details>
+<details><summary>Can I bring workouts from another app?</summary><p>Conto can read an export from Motra, and strength workouts from Apple Health. <a href="moving-from-motra/">See how to move from Motra</a>.</p></details>
+<details><summary>Which iPhone do I need?</summary><p>Any iPhone with iOS 27. The Watch app is optional, and needs watchOS 27.</p></details>
+<p class="note">Something else? <a href="support/">Go to Support</a></p>
+</div>
+</section>
+</div>
+
+<section class="end" data-scene="end">
+<canvas aria-hidden="true"></canvas>
+<h2>Conto isn’t out yet. <br>The link will be here.</h2>
+<nav aria-label="More"><a href="support/"><b>Support</b><span>Common questions, and how to reach me</span></a>
+<a href="privacy/"><b>Privacy</b><span>What Conto keeps, and the two things that go online</span></a>
+<a href="moving-from-motra/"><b>Moving from Motra</b><span>Bring your workout history with you</span></a></nav>
+</section>
 </main>
-<footer>Conto is made by Drew Alfano. Questions: <a href="mailto:contoapp.support@gmail.com">contoapp.support@gmail.com</a></footer>
+<footer><p>Conto is made by Drew Alfano. Questions: <a href="mailto:contoapp.support@gmail.com">contoapp.support@gmail.com</a></p>
+<p class="tiny">The person and the numbers on this page are made up, and sequences are shortened. Suggested targets are estimates, not medical advice. iPhone, iPhone Duo and Apple Watch are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p></footer>
 </body>
 </html>

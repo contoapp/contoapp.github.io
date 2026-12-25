@@ -1,3 +1,4 @@
+@font-face { font-family: Figtree; src: url(media/figtree.ttf) format("truetype"); font-weight: 300 900; font-display: swap; }
 :root {
   --page: #f2f2f7; --card: #fff; --ink: #000; --soft: #5f5f66; --line: #d9d9de;
 }
@@ -20,8 +21,9 @@ nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
 nav a { padding: 10px 0; font-size: 15px; color: var(--soft); }
 nav a:hover, nav a[aria-current] { color: var(--ink); }
 nav a[aria-current] { font-weight: 600; }
-h1 { font-size: 40px; line-height: 1.1; letter-spacing: -.03em; margin: 48px 0 8px; }
-h2 { font-size: 22px; line-height: 1.25; letter-spacing: -.01em; margin: 40px 0 8px; }
+h1, h2 { font-family: Figtree, system-ui, sans-serif; font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(48px, 9vw, 72px); line-height: 1; letter-spacing: -.04em; margin: 56px 0 14px; }
+h2 { font-size: 26px; line-height: 1.2; letter-spacing: -.02em; margin: 44px 0 8px; }
 p, ul, ol { margin: 0 0 14px; }
 ul, ol { padding-left: 1.3em; }
 li { margin-bottom: 8px; }
