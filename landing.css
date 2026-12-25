@@ -150,6 +150,9 @@ section > .split { min-height: min(100svh, 860px); padding-block: calc(var(--bar
 .watch { width: min(100%, 330px); }
 .wrist { padding-bottom: clamp(48px, 8vh, 80px); }
 .wrists { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(20px, 3vw, 48px); margin-top: clamp(8px, 2vh, 20px); padding: 0 var(--edge); }
+.glance .split { grid-template-columns: minmax(0, 1fr) auto; }
+.both { --phone: min(27vw, (100svh - var(--bar)) * .8 * .4851, 340px); display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 44px); }
+.both .phone { flex: none; width: var(--phone); } .both .watch { flex: none; width: calc(var(--phone) * .6); }
 .wrists .watch { width: min(100%, 270px, (100svh - 390px) * .5); margin: 0 auto; }
 .wrists p { font-size: clamp(17px, 1.2vw, 18px); font-weight: 500; line-height: 1.45; max-width: 17em; margin: 18px auto 0; text-align: center; text-wrap: balance; }
 .wrist .note { margin-top: clamp(26px, 5vh, 44px); padding: 0 var(--edge); text-align: center; }
@@ -285,6 +288,7 @@ footer { position: relative; margin-top: -2px; padding-block: 26px 44px;font-siz
   .first .soon { font-size: 17px; padding-right: 16px; }
   .pair { justify-content: center; } .pair .phone { width: min(64vw, 290px); } .pair .watch, .pair .duo { display: none; }
   .wrists { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .wrists::-webkit-scrollbar { display: none; } .wrists li { flex: 0 0 min(72vw, 300px); scroll-snap-align: center; } .wrists .watch { width: 76%; }
+  .glance .split { grid-template-columns: minmax(0, 1fr); } .both { --phone: min((100vw - 2 * var(--edge) - 14px) / 1.6, max(190px, (100svh - 300px) * .4851)); gap: 14px; }
   .insight h2 b { margin-top: .12em; }
   .insight { min-height: 0; } .insight .words { padding-block: clamp(190px, 29svh, 250px) 56px; }
   .say { padding-block: 60px 0; } .more { padding-block: 60px 56px; } section > .split { min-height: 0; padding-block: 60px 48px; } .first > .split { min-height: 0; }
