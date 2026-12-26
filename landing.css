@@ -243,7 +243,8 @@ html:not(.live) .ball { display: none; }
 a:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 12px; }
 .end, footer { background: var(--red); color: #fff; padding-inline: var(--edge); }
 .end { padding-top: clamp(72px, 11vh, 110px); }
-.end canvas { inset: clamp(48px, 7vh, 72px) var(--edge) auto auto; width: clamp(130px, 13.5vw, 200px); height: clamp(130px, 13.5vw, 200px); }
+.end .moving { position: relative; }
+.end canvas { inset: auto auto 100% 0; width: clamp(130px, 13.5vw, 200px); height: clamp(130px, 13.5vw, 200px); margin-bottom: calc(clamp(130px, 13.5vw, 200px) * -.07 + 2px); }
 .end nav { position: relative; }
 .end p { font-weight: 600; max-width: 24em; }
 .end .early { position: relative; margin-top: 1.5em; max-width: 21em; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.35; }
@@ -257,6 +258,7 @@ a:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outlin
 .end nav span { font-size: 16px; font-weight: 600; }
 footer { position: relative; margin-top: -2px; padding-block: 26px 44px;font-size: 16px; font-weight: 600; }
 @media (max-width: 999px) { .end canvas { display: none; } }
+@media (min-width: 1000px) { .end nav { grid-template-columns: repeat(3, 1fr); } }
 .tiny { font-size: 13px; line-height: 1.4; margin-top: 14px; max-width: 60em; }
 @media (min-width: 1000px) { .all br { display: none; } }
 @media (min-width: 1100px) {
@@ -301,3 +303,7 @@ footer { position: relative; margin-top: -2px; padding-block: 26px 44px;font-siz
   .choose .split { gap: 12px; } .choose .words { padding-top: 0; } .switches { gap: 12px; margin-top: 22px; } .switch { font-size: 21px; gap: 16px; } .switch i { width: 80px; }
   .muscles .words { padding: calc(var(--bar) + 40px + 92vw) var(--edge) 64px; }
 }
+
+.first .join { padding-right: 20px; text-decoration: none; }
+.join small { display: block; margin-bottom: 3px; color: var(--soft); font-size: 15px; letter-spacing: 0; }
+.join::after { content: ""; flex: none; width: 9px; height: 9px; margin-left: 10px; border: solid #000; border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
