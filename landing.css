@@ -246,6 +246,10 @@ a:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outlin
 .end canvas { inset: clamp(48px, 7vh, 72px) var(--edge) auto auto; width: clamp(130px, 13.5vw, 200px); height: clamp(130px, 13.5vw, 200px); }
 .end nav { position: relative; }
 .end p { font-weight: 600; max-width: 24em; }
+.end .early { position: relative; margin-top: 1.5em; max-width: 21em; font-size: clamp(20px, 1.6vw, 24px); line-height: 1.35; }
+.end .early b { display: block; color: #fff; }
+.end .ask { position: relative; display: inline-block; margin-top: 22px; padding: 14px 24px; border-radius: 99px; background: #fff; color: #000; font-size: 18px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.end .ask:hover { background: #f2f2f7; }
 .end nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 40px; margin-top: clamp(48px, 8vh, 80px); }
 .end nav a { border-top: 2px solid #fff; padding: 16px 0 30px; text-decoration: none; }
 .end nav b { display: block; font: 600 clamp(21px, 1.6vw, 24px)/1.2 Figtree, system-ui, sans-serif; letter-spacing: -.02em; }
