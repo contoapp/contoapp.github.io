@@ -221,14 +221,17 @@ for (const el of $$('[data-scene=clip]')) {
 
 
 scene('medal', el => {
-  const cup = new Path2D(CONTO.cup), me = { x: .25, y: .15, on: false }, light = { x: .25, y: .15 }; let rest = .7;
+  const cup = new Path2D(CONTO.cup), me = { x: .25, y: .15, on: false }, light = { x: .25, y: .15 }; let rest = 0, close = 0;
   el.addEventListener('pointermove', e => { me.on = e.pointerType === 'mouse'; me.px = e.clientX; me.py = e.clientY; }); el.addEventListener('pointerleave', () => me.on = false);
   return {
     sized() { const r = document.createRange(); r.selectNodeContents($('h2', el)); this.wide = r.getBoundingClientRect().width; },
     draw(p, t, step, s) {
       const c = flat(s), { w, h } = s, narrow = w < 760, words = $('.words', el), edge = parseFloat(getComputedStyle(words).paddingLeft), d = narrow ? Math.min(w * .78, h * .42) : Math.min(h * .6, w * .4, 560), x = narrow ? w * .5 : w - edge - d * .56, y = narrow ? h * .36 : h * .53,
         clear = { x: words.offsetLeft + $('h2', el).offsetLeft + s.wide + 20, y: words.offsetTop - 10 }, k = live ? ease(p, -.02, .3) : 1;
-      const box = s.canvas.getBoundingClientRect(), to = me.on ? { x: clamp((me.px - box.left - x) / d + .5, -.1, 1.1), y: clamp((me.py - box.top - y) / d + .5, -.1, 1.1) } : { x: .25 + .5 * ease(p, .25, 1), y: .15 };
+      // It faces you until the pointer comes near: `over` is 1 on the medal and fades out across its ring of dots.
+      const box = s.canvas.getBoundingClientRect(), mx = (me.px - box.left - x) / d, my = (me.py - box.top - y) / d, over = me.on ? 1 - ease(Math.hypot(mx, my), .5, .82) : 0,
+        to = { x: mix(.25 + .5 * ease(p, .25, 1), clamp((mx || 0) + .5, -.1, 1.1), over), y: mix(.15, clamp((my || 0) + .5, -.1, 1.1), over) };
+      close += (over - close) * (1 - Math.exp(-step * 6));
       for (const n of ['x', 'y']) light[n] += (to[n] - light[n]) * (1 - Math.exp(-step * 6));
       const a = Math.atan2(light.y - .5, light.x - .5), R = d / 2;
       const pitch = d / 38;
@@ -241,7 +244,7 @@ scene('medal', el => {
       }
       c.globalAlpha = 1;
       if (k <= 0) return;
-      const aim = me.on ? clamp((.5 - light.x) * 1.5, -.62, .62) : mix(.7, .42, ease(p, .3, 1)); rest = live ? rest + (aim - rest) * (1 - Math.exp(-step * 5)) : .55;
+      const aim = over * clamp((.5 - light.x) * 1.5, -.62, .62); rest = live ? rest + (aim - rest) * (1 - Math.exp(-step * 5)) : 0;
       const turn = mix(Math.PI / 2, rest, Math.sin(k * Math.PI / 2)), wide = Math.cos(turn), T = d * .15, cut = d * .014, big = mix(.7, 1, k);
       c.save(); c.translate(x, y); c.scale(big, big);
       const body = (z0, r0, z1, r1, stops) => {
@@ -260,7 +263,7 @@ scene('medal', el => {
       c.globalCompositeOperation = 'source-over';
       c.strokeStyle = line([0, 'rgba(138,106,53,.35)'], [1, 'rgba(246,233,200,.5)']); c.lineWidth = d / 80; disc(d * .095); c.stroke();
       for (const [o, ink] of [[d / 120 + .3, 'rgba(246,233,200,.7)'], [0, '#6e5526']]) { c.save(); c.translate(R + o, R + o); const q = d * .43 / 76; c.scale(q, q); c.translate(-50, -50); c.fillStyle = ink; c.fill(cup, 'evenodd'); c.restore(); }
-      const band = me.on ? (light.x - .5) * 1.5 : mix(-1.2, 1.2, clamp((p - .2) / .75));
+      const band = mix(mix(-1.2, 1.2, clamp((p - .2) / .75)), (light.x - .5) * 1.5, close);
       c.save(); disc(0); c.clip(); c.globalCompositeOperation = 'soft-light'; c.translate(R + band * d * 1.0, R); c.rotate(25 * Math.PI / 180);
       g = c.createLinearGradient(-d * .3, 0, d * .3, 0); g.addColorStop(.3, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.85)'); g.addColorStop(.7, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(-d * .3, -d * .9, d * .6, d * 1.8); c.restore();
       c.strokeStyle = line([0, '#f6e9c8'], [1, '#8a6a35']); c.lineWidth = d / 40; disc(d / 80); c.stroke();
