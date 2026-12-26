@@ -409,20 +409,24 @@ scene('muscles', el => {
 scene('figures', el => {
   const dots = new Dots($('canvas', el), [RED, '#000000', RED]), names = el.dataset.names.split(','); let some = [];
   figures().then(list => { some = names.map(n => list.find(f => f.name === n)); wake(); }).catch(() => { /* the wall says so */ });
+  // Where the head is as a movement starts: what a column lines up on.
+  const head = f => { const body = f.cells.filter(c => c.s[0] > .05), top = Math.min(...body.map(c => c.y)), its = body.filter(c => c.y < top + 12); return its.reduce((n, c) => n + c.x, 0) / its.length; };
   return {
     draw(p, t, step, { w, h, k }) {
-      const wide = f => f.box[2] - f.box[0], high = f => f.box[3] - f.box[1], gap = 14, sum = (l, f) => l.reduce((n, x) => n + f(x), 0);
-      const lines = h > w * .95 && some.length > 1 ? [some.slice(0, -1), some.slice(-1)] : [some], long = l => sum(l, wide) + gap * (l.length - 1), tall = l => Math.max(...l.map(high));
-      const size = !some.length ? 1 : Math.min(w * .86 / Math.max(...lines.map(long)), h * .76 / (sum(lines, tall) + gap * (lines.length - 1)));
-      let floor = some.length ? (h - size * (sum(lines, tall) + gap * (lines.length - 1))) / 2 : 0;
-      for (const l of some.length ? lines : []) {
-        let x = (w - size * long(l)) / 2; floor += size * tall(l);
-        for (const f of l) {
-          const m = live ? moment(f, t - some.indexOf(f) * .5 + 34) : f.still, i = Math.floor(m) % f.frames, j = f.loop ? (i + 1) % f.frames : Math.min(i + 1, f.frames - 1), u = m - Math.floor(m);
-          for (const c of f.cells) { const v = c.s[i] + (c.s[j] - c.s[i]) * u; if (Math.abs(v) >= .05) dots.dot(x + (c.x - f.box[0]) * size, floor + (c.y - f.box[3]) * size, f.step * .47 * size * Math.abs(v), v > 0 ? 0 : 1); }
-          x += (wide(f) + gap) * size;
+      // A tall tile holds four, two by two. A wide one holds the first three in a row.
+      const gap = 14, high = f => f.box[3] - f.box[1], put = []; let long = -gap, tall = 0;
+      if (h > w * .95 && some.length > 3) {
+        const top = Math.max(...some.slice(0, 2).map(high));
+        for (const i of [0, 1]) {
+          const pair = [some[i], some[i + 2]], left = Math.max(...pair.map(f => head(f) - f.box[0])), right = Math.max(...pair.map(f => f.box[2] - head(f)));
+          pair.forEach((f, n) => put.push({ f, x: long + gap + left - (head(f) - f.box[0]), floor: n ? tall : top })); long += gap + left + right;
+          if (!i) { tall = top + gap * 1.4 + Math.max(...some.slice(2, 4).map(high)); put[1].floor = tall; }
         }
-        floor += gap * size;
+      } else for (const f of some.slice(0, 3)) { put.push({ f, x: long + gap }); long += gap + f.box[2] - f.box[0]; tall = Math.max(tall, high(f)); }
+      const size = some.length ? Math.min(w * .86 / long, h * .76 / tall) : 1, x0 = (w - size * long) / 2, y0 = (h - size * tall) / 2;
+      for (const { f, x, floor = tall } of put) {
+        const m = live ? moment(f, t - some.indexOf(f) * .5 + 34) : f.still, i = Math.floor(m) % f.frames, j = f.loop ? (i + 1) % f.frames : Math.min(i + 1, f.frames - 1), u = m - Math.floor(m);
+        for (const c of f.cells) { const v = c.s[i] + (c.s[j] - c.s[i]) * u; if (Math.abs(v) >= .05) dots.dot(x0 + (x + c.x - f.box[0]) * size, y0 + (floor + c.y - f.box[3]) * size, f.step * .47 * size * Math.abs(v), v > 0 ? 0 : 1); }
       }
       dots.show(w, h, k);
     }
