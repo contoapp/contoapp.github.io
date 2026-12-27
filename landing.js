@@ -130,7 +130,7 @@ scene('wall', el => {
   return {
     sized(w, tall) {
       const h = live ? $('.pin', el).clientHeight : tall;
-      clear = clearing(canvas, $('.hero h2', el), $('.hero p', el));
+      clear = hero ? clearing(canvas, $('.hero h2', el), $('.hero p', el)) : () => 1;
       if (!list) return;
       const words = (live ? 0 : all.offsetTop) + all.offsetHeight + (w < 760 ? 18 : 34), foot = w < 760 ? 14 : 30, side = w < 760 ? 10 : 40, room = [w - 2 * side, h - words - foot];
       let best = null;
@@ -142,16 +142,16 @@ scene('wall', el => {
       const c0 = Math.floor(cols / 2), r0 = Math.floor(rows / 2); places = [];
       for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) places.push({ c: c - c0, r: r - r0, away: Math.hypot((c - c0), (r - r0) * 1.06) + c * .001 + r * .0001 });
       places.sort((a, b) => a.away - b.away).forEach((p, i) => Object.assign(list[i], p));
-      const [x0, y0, x1, y1] = list[0].box, narrow = w < 760, under = hero.offsetHeight, near = narrow ? Math.min((h - under - 26) / (y1 - y0 + 6), (w - 40) / (x1 - x0)) : h * .8 / (y1 - y0);
+      const [x0, y0, x1, y1] = list[0].box, narrow = w < 760, under = hero ? hero.offsetHeight : 0, near = narrow ? Math.min((h - under - 26) / (y1 - y0 + 6), (w - 40) / (x1 - x0)) : h * .8 / (y1 - y0);
       plan = { far: k, near, x: (narrow ? w * .54 : w * .76) - (x0 + x1) / 2 * near, y: (narrow ? under + (h - under) / 2 - 2 : h * .55) - (y0 + y1) / 2 * near, fx: left + (c0 + .5) * cw, fy: top + (r0 + .5) * ch, top: words - 24 };
     },
     draw(p, t, step, s) {
       if (!plan) return;
       if (born === null && (!live || el.getBoundingClientRect().top < s.h * .55)) born = t;
-      const { w, h, k: density } = s, z = live ? ease(p, .02, .74) : 1, scale = plan.near * (plan.far / plan.near) ** z;
+      const { w, h, k: density } = s, z = live && hero ? ease(p, .02, .74) : 1, scale = plan.near * (plan.far / plan.near) ** z;
       const back = (plan.near - scale) / (plan.near - plan.far), ox = mix(plan.x, plan.fx, back), oy = mix(plan.y, plan.fy, back), come = !live ? 9 : born === null ? 0 : t - born;
-      if (live) { hero.style.opacity = 1 - ease(z, 0, .1); hero.style.visibility = z > .1 ? 'hidden' : ''; }
-      const end = ease(z, .93, 1); if (live) all.style.opacity = end;
+      if (live && hero) { hero.style.opacity = 1 - ease(z, 0, .1); hero.style.visibility = z > .1 ? 'hidden' : ''; }
+      const end = hero ? ease(z, .93, 1) : +(come > 1.6); if (live && hero) all.style.opacity = end;
       const cw = wall.across * scale, ch = wall.down * scale, look = lens(w < 760 ? 2.7 : 2.3);
       if (end > .6) {
         turn += step;
@@ -174,7 +174,7 @@ scene('wall', el => {
       lenses = lenses.filter(l => l.on || l.force > 0);
       if (a && which.textContent !== a.name && (me.on || Math.hypot(now.c - a.c, now.r - a.r) < .7)) which.textContent = a.name;
       const paint = (f, x, y, size, here) => {
-        const m = live ? moment(f, t - f.away * .11 + 34) : f.still, i = Math.floor(m) % f.frames, j = f.loop ? (i + 1) % f.frames : Math.min(i + 1, f.frames - 1), u = m - Math.floor(m), r = f.step * .47 * size * here, first = f.i === 0 && come < 2.6;
+        const m = live ? moment(f, t - f.away * .11 + 34) : f.still, i = Math.floor(m) % f.frames, j = f.loop ? (i + 1) % f.frames : Math.min(i + 1, f.frames - 1), u = m - Math.floor(m), r = f.step * .47 * size * here, first = hero && f.i === 0 && come < 2.6;
         for (const c of f.cells) {
           const v = c.s[i] + (c.s[j] - c.s[i]) * u; if (v > -.05 && v < .05) continue;
           let px = x + c.x * size, py = y + c.y * size, q = r * Math.abs(v);
@@ -184,7 +184,7 @@ scene('wall', el => {
       };
       for (const f of list) {
         let x = ox + f.c * cw, y = oy + f.r * ch, size = 1;
-        let here = f.i ? ease(z, .02 + Math.min(f.away, 5) * .035, .16 + Math.min(f.away, 5) * .035) : 1;
+        let here = f.i ? ease(z, .02 + Math.min(f.away, 5) * .035, .16 + Math.min(f.away, 5) * .035) : 1; if (!hero && live) here = settle(come, f.away * .035, f.away * .035 + .7);
         if (f.tag) { const g = here * ease(wall.across * scale - f.wide, 8, 44) * (1 - ease(half * 2, 330, 520)) * (z > .05 ? 1 - ease(z, .58, .7) : 0); f.tag.style.opacity = g; if (g > 0) f.tag.style.transform = `translate(${x}px, ${y + half + 5}px) translateX(-50%)`; }
         if (here < .01 || x + half * 1.3 < 0 || x - half * 1.3 > w || y + half * 1.3 < 0 || y - half * 1.3 > s.h) continue;
         for (const l of lenses) {
@@ -221,13 +221,23 @@ for (const el of $$('[data-scene=clip]')) {
 
 
 scene('medal', el => {
-  const cup = new Path2D(CONTO.cup), me = { x: .25, y: .15, on: false }, light = { x: .25, y: .15 }; let rest = 0, close = 0;
+  const cup = new Path2D(CONTO.cup), me = { x: .25, y: .15, on: false }, light = { x: .25, y: .15 }; let rest = 0, close = 0, tile = null;
   el.addEventListener('pointermove', e => { me.on = e.pointerType === 'mouse'; me.px = e.clientX; me.py = e.clientY; }); el.addEventListener('pointerleave', () => me.on = false);
   return {
-    sized() { const r = document.createRange(); r.selectNodeContents($('h2', el)); this.wide = r.getBoundingClientRect().width; },
+    sized() {
+      if (el.matches('.tile')) { // where its picture is, and what the dots keep clear of
+        const o = $('canvas', el).getBoundingClientRect(), i = $('img', el).getBoundingClientRect(), words = [...$('div', el).children].map(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); });
+        tile = { d: i.width * 200 / 220, x: i.left - o.left + i.width / 2, y: i.top - o.top + i.height / 2, clear: { x: Math.max(...words.map(r => r.right)) - o.left + 6, y: Math.max(...words.map(r => r.bottom)) - o.top + 4 } }; $('img', el).style.visibility = 'hidden'; return;
+      }
+      const r = document.createRange(); r.selectNodeContents($('h2', el)); this.wide = r.getBoundingClientRect().width; },
     draw(p, t, step, s) {
-      const c = flat(s), { w, h } = s, narrow = w < 760, words = $('.words', el), edge = parseFloat(getComputedStyle(words).paddingLeft), d = narrow ? Math.min(w * .78, h * .42) : Math.min(h * .6, w * .4, 560), x = narrow ? w * .5 : w - edge - d * .56, y = narrow ? h * .36 : h * .53,
-        clear = { x: words.offsetLeft + $('h2', el).offsetLeft + s.wide + 20, y: words.offsetTop - 10 }, k = live ? ease(p, -.04, .6) : 1;
+      const c = flat(s), { w, h } = s; let d, x, y, clear;
+      if (tile) { ({ d, x, y, clear } = tile); p = clamp(p * 1.45); }
+      else {
+        const narrow = w < 760, words = $('.words', el), edge = parseFloat(getComputedStyle(words).paddingLeft); d = narrow ? Math.min(w * .78, h * .42) : Math.min(h * .6, w * .4, 560); x = narrow ? w * .5 : w - edge - d * .56; y = narrow ? h * .36 : h * .53;
+        clear = { x: words.offsetLeft + $('h2', el).offsetLeft + s.wide + 20, y: words.offsetTop - 10 };
+      }
+      const k = live ? ease(p, -.04, .6) : 1;
       // It faces you until the pointer comes near: `over` is 1 on the medal and fades out across its ring of dots.
       const box = s.canvas.getBoundingClientRect(), mx = (me.px - box.left - x) / d, my = (me.py - box.top - y) / d, over = me.on ? 1 - ease(Math.hypot(mx, my), .5, .82) : 0,
         to = { x: mix(.25 + .5 * ease(p, .25, 1), clamp((mx || 0) + .5, -.1, 1.1), over), y: mix(.15, clamp((my || 0) + .5, -.1, 1.1), over) };
@@ -238,7 +248,7 @@ scene('medal', el => {
       for (let n = 0; n < 9; n++) {
         const r = R + pitch * (1.35 + n), many = Math.round(2 * Math.PI * r / pitch), out = live ? ease(p, .2 + n * .036, .56 + n * .036) : 1; if (!out) continue;
         for (let i = 0; i < many; i++) {
-          const b = i / many * 2 * Math.PI + n * .5 / many * 6.283, near = .5 + .5 * Math.cos(b - a), px = x + Math.cos(b) * r, py = y + Math.sin(b) * r, free = Math.max(clamp((px - clear.x) / 90), clamp((clear.y - py) / 60)), q = pitch * .43 * (1 - n / 9.5) * (.42 + .75 * near) * out * (1 + .12 * Math.sin(t * 1.6 - n * .8));
+          const b = i / many * 2 * Math.PI + n * .5 / many * 6.283, near = .5 + .5 * Math.cos(b - a), px = x + Math.cos(b) * r, py = y + Math.sin(b) * r, free = tile ? Math.max(clamp((px - clear.x) / 40), clamp((py - clear.y) / 30)) : Math.max(clamp((px - clear.x) / 90), clamp((clear.y - py) / 60)), q = pitch * .43 * (1 - n / 9.5) * (.42 + .75 * near) * out * (1 + .12 * Math.sin(t * 1.6 - n * .8));
           if (!free) continue; c.globalAlpha = (.34 + .66 * near) * (1 - n / 11) * free; c.fillStyle = '#d9bc83'; c.beginPath(); c.arc(px, py, q, 0, 7); c.fill();
         }
       }
@@ -348,8 +358,8 @@ scene('join', el => {
     sized() { const o = $('canvas', el).getBoundingClientRect(), b = $('.phone', el).getBoundingClientRect(); const bar = $('.chapters'), head = $('header'); bar.style.position = 'relative'; head.style.position = 'absolute'; /* where they sit at the top, even when measured further down */ clear = clearing($('canvas', el), ...$$('h1 span', el), $('.lead', el), $('.soon', el), $('header .home'), $('header nav a'), ...$$('a', bar)); const foot = bar.getBoundingClientRect().bottom - o.top; bar.style.position = head.style.position = ''; meet = { x: b.left - o.left + b.width / 2, y: b.top - o.top + b.height * .5, climb: Math.max(b.width * .8, 240), top: $('.duo', el).offsetWidth ? ($('.duo', el).getBoundingClientRect().top - o.top + foot) / 2 : 0 }; },
     draw(p, t, step, { w, h, k }) {
       const n = w < 760, pitch = n ? 11 : 15, far = live ? mix(-.4, 1.4, ease(t, .1, 2.6)) * w : 9 * w, there = x => ease(far - x, 0, w * .4);
-      const low = n ? meet.y : h * .955, high = n ? meet.y : meet.top || h * .3, line = x => mix(low, high, ease(x, meet.x - meet.climb, meet.x + meet.climb)) + (n ? 18 : 30) * Math.sin(x / (n ? 90 : 170) - t * .5);
-      waves(dots, w, h, pitch, [{ thick: n ? 28 : 42, line, there }], clear);
+      const low = n ? meet.y : h * .955, high = n ? meet.y : meet.top || h * .3, line = x => mix(low, high, n ? 0 : ease(x, w * .24, w * 1.04)) + (n ? 10 : 16) * Math.sin(x / (n ? 110 : 210) - t * .28);
+      waves(dots, w, h, pitch, [{ thick: n ? 17 : 24, line, there }], clear);
       dots.show(w, h, k);
     }
   };
@@ -495,3 +505,72 @@ scene('end', el => {
 });
 
 if (!live) for (const s of scenes) s.on = true;
+
+
+/* What only the new page has: the small part of Conto you can use. */
+{
+  const el = $('.try'), scr = $('.scr', el), tip = $('.tip', el), film = $('video', el), next = $('.next', el), picks = $$('.picks button', el), buttons = $$('button', scr);
+  const lbs = [190, 195, 200, 205, 210, 215], reps = [3, 4, 5, 6, 7, 8], now = { mode: 'set', at: 'set3', w: 2, r: 2, plates: false, adding: false, food: '' };
+  const can = () => now.adding ? ['shut', !now.food.includes('s') && 'pick'] : now.mode === 'food' ? ['add', !now.food.includes('r') && 'rice', !now.food.includes('s') && 'shake', now.food && 'undo'] : now.plates ? ['close'] : now.at === 'rest3' ? ['skip'] : now.at === 'rest4' ? [] : [now.w && 'lb-', now.w < 5 && 'lb+', now.r && 'reps-', now.r < 5 && 'reps+', 'plates', 'complete'];
+  const says = {
+    set3: 'Tap + to go heavier. Then tap Complete set.', plates: 'That’s how to load the bar. Tap\u00a0× to go back.', rest3: 'Rest started by itself. Tap Skip if you’re ready.', set4: 'It kept your numbers. One more set.', rest4: 'Squats are done, and deadlifts are up next. The rest is in the app.',
+    food: 'Tap + beside the rice. The big + has everything else.', adding: 'Tap + beside the shake to log it.', 'food-r': '1,464 calories. Wrong one? The arrow takes it back.', 'food-s': '1,339 calories. Wrong one? The arrow takes it back.', 'food-rs': 'Two taps, and lunch is logged.', 'food-sr': 'Two taps, and lunch is logged.'
+  };
+  const say = text => { if (tip.textContent !== text) tip.textContent = text; };
+  // One screen gives way to the next with never a gap between them, or the workout underneath would show through.
+  const shots = $$('img[data-on]', scr); let shown = null, turn = 0, after = 0; const strips = []; let ready = false;
+  const load = i => { if (i.dataset.src) { i.src = i.dataset.src; delete i.dataset.src; } return i.decode().catch(() => { /* it appears when it arrives */ }); };
+  const set = (i, to, soft) => { i.style.transition = soft ? '' : 'none'; if (soft) void i.offsetWidth; i.style.opacity = to; };
+  const change = (to, rest) => {
+    const from = shown; clearTimeout(after); rest(); if (to === from) return; shown = to;
+    for (const i of shots) if (i !== from && i !== to) set(i, 0);
+    if (from && to && live && now.mode === 'food' && from.dataset.on.startsWith('food')) {
+      set(from, 1);
+      if (from.compareDocumentPosition(to) & Node.DOCUMENT_POSITION_FOLLOWING) { set(to, 0); set(to, 1, true); after = setTimeout(() => { set(to, 1); set(from, 0); }, 260); }
+      else { set(to, 1); set(from, 0, true); }
+    } else { if (to) set(to, 1); if (from) set(from, 0); }
+    scr.style.background = to ? '#f2f2f7' : '';
+  };
+  const show = () => {
+    const at = now.mode === 'food' ? 'food' + (now.food && '-' + now.food) : now.at, plain = at.startsWith('set'), to = shots.find(i => i.dataset.on === at) ?? null, id = ++turn;
+    const rest = () => {
+      if (at === 'rest3' && live) { film.style.display = 'block'; film.currentTime = 0; film.style.opacity = 0; film.play().then(() => { if (now.at === 'rest3' && now.mode === 'set') film.style.opacity = 1; }).catch(() => { /* the picture stays */ }); } else { film.pause(); film.style.opacity = 0; film.style.display = ''; }
+      for (const [name, i] of [['.lb', now.w], ['.reps', now.r], ['.line', now.w], ['.sheet', now.w]]) { const e = $(name, scr); e.style.setProperty('--i', i); if (name !== '.sheet') e.style.visibility = plain && (ready || i !== 2) ? '' : 'hidden'; /* until the numbers' own pictures are here, the screen's 200 lb and 5 show */ }
+      next.textContent = `${lbs[now.w]} lb × ${reps[now.r]}`; next.style.display = at === 'rest3' && (now.w !== 2 || now.r !== 2) ? 'grid' : '';
+    };
+    if (to) load(to).then(() => { if (id === turn) change(to, rest); }); else change(null, rest);
+    scr.classList.toggle('plates', now.plates); scr.classList.toggle('adding', now.adding);
+    const list = can(); for (const b of buttons) b.classList.toggle('can', list.includes(b.dataset.do));
+    for (const b of picks) b.setAttribute('aria-pressed', b.dataset.mode === now.mode);
+    say(now.adding && now.food.includes('s') ? 'Everything you eat, in one place. Tap\u00a0× to go back.' : says[now.plates ? 'plates' : now.adding ? 'adding' : at]);
+  };
+  let timer = 0;
+  const point = () => { scr.classList.remove('show'); void scr.offsetWidth; scr.classList.add('show'); clearTimeout(timer); timer = setTimeout(() => scr.classList.remove('show'), 1500); };
+  const start = mode => { Object.assign(now, { mode, at: 'set3', w: 2, r: 2, plates: false, adding: false, food: '' }); show(); };
+  const does = {
+    'lb-': () => now.w--, 'lb+': () => now.w++, 'reps-': () => now.r--, 'reps+': () => now.r++, plates: () => now.plates = true, close: () => now.plates = false,
+    complete: () => now.at = now.at === 'set3' ? 'rest3' : 'rest4', skip: () => now.at = 'set4', add: () => now.adding = true, shut: () => now.adding = false, pick: () => { now.food += 's'; now.adding = false; }, rice: () => now.food += 'r', shake: () => now.food += 's', undo: () => now.food = now.food.slice(0, -1)
+  };
+  scr.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) { does[b.dataset.do](); show(); if (b.dataset.do.startsWith('lb')) say('The plates changed too. Tap them for a closer look.'); if (b.dataset.do === 'undo' && !now.food) say('Gone. Nothing logged by mistake.'); }
+    else if (now.at === 'rest4' && now.mode === 'set') start('set');
+    else if (now.plates) { now.plates = false; show(); } else point();
+  });
+  for (const b of picks) b.addEventListener('click', () => { start(b.dataset.mode); point(); });
+  film.addEventListener('ended', () => { if (now.at === 'rest3') { now.at = 'set4'; show(); say('Rest is over. One more set.'); } });
+  show(); new IntersectionObserver((list, o) => { if (list.some(e => e.isIntersecting)) { film.preload = 'auto'; point(); o.disconnect(); } }, { threshold: .6 }).observe(scr);
+  new IntersectionObserver((list, o) => { if (list.some(e => e.isIntersecting)) { shots.forEach(load); strips.push(...['n-lb', 'n-reps', 'n-line', 'n-sheet', 'n-add'].map(n => { const i = new Image(); i.src = `media/${n}.avif`; return i; })); Promise.all(strips.map(i => i.decode())).then(() => { ready = true; if (now.mode === 'set' && now.at.startsWith('set')) for (const e of $$('.n', scr)) e.style.visibility = ''; }).catch(() => { /* they come with the first tap */ }); o.disconnect(); } }, { rootMargin: '100% 0px' }).observe(scr);
+}
+
+
+scene('month', el => {
+  const dots = new Dots($('canvas', el), ['#ffffff']); let foot = 0;
+  return {
+    sized() { foot = $('ul', el).offsetTop; },
+    draw(p, t, step, { w, h, k }) {
+      const n = w < 480, pitch = n ? 11 : 14, mid = foot * .56, swing = foot * .2, line = x => mid + swing * Math.sin(x / w * 5.4 - t * .32 - .6) + swing * .16 * Math.sin(x / w * 12 + t * .5);
+      waves(dots, w, foot, pitch, [{ thick: foot * (n ? .17 : .16), line }], () => 1); dots.show(w, h, k);
+    }
+  };
+});
