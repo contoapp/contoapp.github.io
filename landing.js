@@ -47,7 +47,7 @@ class Dots {
 const scenes = [], watch = new IntersectionObserver(list => { for (const e of list) { const s = scenes.find(s => s.el === e.target); s.on = e.isIntersecting; s.seen?.(s.on); } wake(); });
 function scene(name, make) {
   for (const el of $$(`[data-scene=${name}]`)) {
-    const s = { el, canvas: $('canvas', el), p: null, t: 0, fresh: true, ...make(el) };
+    const s = { el, canvas: $('canvas', el), p: null, t: 0, fresh: true, held: !!$('.pin', el), ...make(el) };
     scenes.push(s); watch.observe(el);
   }
 }
@@ -65,7 +65,7 @@ function tick(now) {
     if (!s.on) continue;
     any = true;
     if (s.fresh) { s.fresh = false; measure(s); }
-    const r = s.el.getBoundingClientRect(), room = r.height - innerHeight, to = !live ? 1 : room > innerHeight * .5 ? clamp(-r.top / room) : clamp((innerHeight - r.top) / (innerHeight + r.height));
+    const r = s.el.getBoundingClientRect(), room = r.height - innerHeight, to = !live ? 1 : s.held && room > 0 || room > innerHeight * .5 ? clamp(-r.top / room) : clamp((innerHeight - r.top) / (innerHeight + r.height));
     s.p = s.p === null || !live ? to : s.p + (to - s.p) * (1 - Math.exp(-step * 14));
     s.t += step; s.draw?.(s.p, s.t, step, s);
   }
