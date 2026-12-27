@@ -345,10 +345,10 @@ scene('wave', el => {
 scene('join', el => {
   const dots = new Dots($('canvas', el), [INK]); let clear = null, meet = 0;
   return {
-    sized() { const o = $('canvas', el).getBoundingClientRect(), b = $('.phone', el).getBoundingClientRect(); const bar = $('.chapters'), head = $('header'); bar.style.position = 'relative'; head.style.position = 'absolute'; /* where they sit at the top, even when measured further down */ clear = clearing($('canvas', el), ...$$('h1 span', el), $('.lead', el), $('.soon', el), $('header .home'), $('header nav a'), ...$$('a', bar)); const foot = bar.getBoundingClientRect().bottom - o.top; bar.style.position = head.style.position = ''; meet = { x: b.left - o.left + b.width / 2, y: b.top - o.top + b.height * .5, w: b.width, top: $('.duo', el).offsetWidth ? ($('.duo', el).getBoundingClientRect().top - o.top + foot) / 2 : 0 }; },
+    sized() { const o = $('canvas', el).getBoundingClientRect(), b = $('.phone', el).getBoundingClientRect(); const bar = $('.chapters'), head = $('header'); bar.style.position = 'relative'; head.style.position = 'absolute'; /* where they sit at the top, even when measured further down */ clear = clearing($('canvas', el), ...$$('h1 span', el), $('.lead', el), $('.soon', el), $('header .home'), $('header nav a'), ...$$('a', bar)); const foot = bar.getBoundingClientRect().bottom - o.top; bar.style.position = head.style.position = ''; meet = { x: b.left - o.left + b.width / 2, y: b.top - o.top + b.height * .5, climb: Math.max(b.width * .8, 240), top: $('.duo', el).offsetWidth ? ($('.duo', el).getBoundingClientRect().top - o.top + foot) / 2 : 0 }; },
     draw(p, t, step, { w, h, k }) {
       const n = w < 760, pitch = n ? 11 : 15, far = live ? mix(-.4, 1.4, ease(t, .1, 2.6)) * w : 9 * w, there = x => ease(far - x, 0, w * .4);
-      const low = n ? meet.y : h * .955, high = n ? meet.y : meet.top || h * .3, line = x => mix(low, high, ease(x, meet.x - meet.w * .8, meet.x + meet.w * .8)) + (n ? 18 : 30) * Math.sin(x / (n ? 90 : 170) - t * .5);
+      const low = n ? meet.y : h * .955, high = n ? meet.y : meet.top || h * .3, line = x => mix(low, high, ease(x, meet.x - meet.climb, meet.x + meet.climb)) + (n ? 18 : 30) * Math.sin(x / (n ? 90 : 170) - t * .5);
       waves(dots, w, h, pitch, [{ thick: n ? 28 : 42, line, there }], clear);
       dots.show(w, h, k);
     }
