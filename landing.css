@@ -377,7 +377,7 @@ footer { position: relative; margin-top: -2px; padding-block: 26px 44px;font-siz
   .lift .strip figure:nth-of-type(n + 2) .box { margin-top: 48px; min-height: 368px; }
   .panel { gap: 5.5cqw; padding: 5.5cqw; } .phones .slot { width: 39cqw; } .c3 .panel { padding: 8cqw; } .c3 .slot { width: 84cqw; }
   .eat .scanned { grid-area: 1 / 1 / 3 / 6; } .eat .tall { grid-area: 1 / 6 / 3 / 13; } .eat .two { grid-area: 3 / 1 / 5 / 8; } .eat .one { grid-area: 3 / 8 / 5 / 13; } .eat .one .box, .eat .two .box { margin-top: 48px; min-height: 330px; }
-  .c4 { grid-column: span 4; } .c4 .panel { padding: 8cqw; } .c4 .slot { width: 62cqw; } .grow .solo { grid-column: span 5; } .solo .slot { width: 55.4cqw; } .grow .c4 .box { margin-top: 48px; }
+  .c4 { grid-column: span 4; } .c4 .panel { padding: 8cqw; } .c4 .slot { width: 62cqw; } .grow .solo { grid-column: span 5; } .solo .slot { width: 55.4cqw; } .grow .c4 .box, .glance .box, .onetap .box { margin-top: 48px; } .onetap { grid-column: 1 / 6; grid-row: 5 / span 2; } .glance { grid-column: 6 / 13; grid-row: 5 / span 2; } .glance .slot + .slot { width: 35cqw; }
   .grow .tile.best img { width: 100cqw; max-width: none; right: -21cqw; bottom: -13cqw; }
   .lift .ramp { padding: 14px 28px; } .lift .ramp > div { height: 15.5cqw; padding: 0 4.6cqw; } .lift .ramp b { font-size: 7cqw; } .lift .ramp span { font-size: 4.6cqw; }
 }
@@ -392,6 +392,17 @@ footer { position: relative; margin-top: -2px; padding-block: 26px 44px;font-siz
 
 /* A month, in four numbers under the wave */
 .monthly .tile { place-items: stretch; align-content: end; color: #fff; } .monthly ul { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 5cqw 0; margin: 0; padding: 6cqw; list-style: none; } .monthly li b { display: block; font-size: min(118px, 16.5cqw); font-weight: 700; line-height: .9; letter-spacing: -.055em; } .monthly li span { display: block; margin-top: 10px; font-size: min(21px, 4.6cqw); font-weight: 650; line-height: 1.2; letter-spacing: -.01em; color: #98989f; }
+
+/* Quick add, as its widget looks: a tap on Banana, a tick, then the new total */
+.quick { display: grid; place-items: stretch; grid-template-rows: auto minmax(0, 1fr); gap: 5cqw; padding: 6cqw; box-sizing: border-box; } .quick p { display: flex; justify-content: space-between; align-items: baseline; margin: 0; font-size: min(21px, 4.4cqw); font-weight: 500; line-height: 1.2; color: #6e6e73; } .quick p b { font: 600 min(38px, 7.4cqw)/1.05 Figtree, system-ui, sans-serif; letter-spacing: -.04em; color: #037149; } .quick p i { display: inline-grid; font: 600 1.35em/1 var(--num); color: #000; letter-spacing: -.02em; } .quick p i > *, .quick em > * { grid-area: 1 / 1; }
+.foods { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6cqw; } .foods > div { position: relative; padding: 4.4cqw; border-radius: 20px; background: #f2f2f4; min-height: 27cqw; box-sizing: border-box; } .foods strong { display: block; font-size: min(25px, 5cqw); font-weight: 650; line-height: 1.2; letter-spacing: -.015em; color: #000; } .foods em { display: grid; margin-top: 3px; font-size: min(20px, 4.2cqw); font-style: normal; font-weight: 500; line-height: 1.3; color: #6e6e73; } .foods svg { position: absolute; right: 3.4cqw; bottom: 3.4cqw; width: min(54px, 11.4cqw); height: auto; border-radius: 50%; background: #dededf; fill: none; stroke: #000; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.quick i > :last-child, .tapped em > :last-child, .foods .v { opacity: 0; }
+.live .tapped { animation: press 8s ease-in-out infinite; } .live .tapped .p, .live .tapped em > :first-child { animation: gone 8s linear infinite; } .live .tapped .v, .live .tapped em > :last-child { animation: shown 8s linear infinite; } .live .quick i > :first-child { animation: before 8s linear infinite; } .live .quick i > :last-child { animation: after 8s linear infinite; }
+@keyframes press { 0%, 22%, 29%, 100% { transform: none; } 25% { transform: scale(.955); } }
+@keyframes gone { 0%, 25% { opacity: 1; } 27%, 58% { opacity: 0; } 61%, 100% { opacity: 1; } }
+@keyframes shown { 0%, 25% { opacity: 0; } 27%, 58% { opacity: 1; } 61%, 100% { opacity: 0; } }
+@keyframes before { 0%, 34% { opacity: 1; } 36%, 95% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes after { 0%, 34% { opacity: 0; } 36%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
 
 /* The Watches stand on the black by themselves, the size they had in their boxes */
 .part.wear .panel { background: none; }
@@ -414,7 +425,7 @@ footer { position: relative; margin-top: -2px; padding-block: 26px 44px;font-siz
   .phones .box { container-type: normal; } .phones .panel, .white .phones .panel { justify-content: start; border-radius: 0; background: none; } .phones .slot { flex: none; width: min(74vw, 300px); padding: 22px; border-radius: 28px; background: #fff; scroll-snap-align: start; box-sizing: border-box; } .white .phones .slot { background: #f2f2f7; }
   .grid > .strip:not(:first-child) { margin-top: 40px; }
   .strip figure { flex: none; display: flex; flex-direction: column; width: min(82vw, 360px); scroll-snap-align: start; } .strip .box { height: 372px; --cap: 4px; } .strip :is(.c3, .c4, .solo) { width: min(74vw, 300px); } .strip :is(.c3, .c4, .solo) .box { height: auto; flex: 1; } :is(.c3, .c4, .solo) .panel { padding: 22px; } :is(.c3, .c4, .solo) .slot { width: 100%; }
-  .monthly .box { height: min(104vw, 520px); } .strip figcaption { min-height: 5.8em; box-sizing: border-box; }
+  .monthly .box { height: min(104vw, 520px); } .glance, .onetap { margin-top: 40px; } .glance .panel { align-items: stretch; } .glance .slot + .slot { display: grid; align-items: center; } .onetap .box { height: min(92vw, 470px); } .strip figcaption { min-height: 5.8em; box-sizing: border-box; }
   .strip .tile { --u: min(1cqw, 4px); } .plates .bar i { width: min(30px, 7.4 * var(--u)); } .plates .bar em { width: min(64px, 15 * var(--u)); } .plates .sum b { font-size: min(44px, 11 * var(--u)); }
   .stage { margin-top: 26px; }
 }
