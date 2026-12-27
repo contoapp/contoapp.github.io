@@ -227,7 +227,7 @@ scene('medal', el => {
     sized() { const r = document.createRange(); r.selectNodeContents($('h2', el)); this.wide = r.getBoundingClientRect().width; },
     draw(p, t, step, s) {
       const c = flat(s), { w, h } = s, narrow = w < 760, words = $('.words', el), edge = parseFloat(getComputedStyle(words).paddingLeft), d = narrow ? Math.min(w * .78, h * .42) : Math.min(h * .6, w * .4, 560), x = narrow ? w * .5 : w - edge - d * .56, y = narrow ? h * .36 : h * .53,
-        clear = { x: words.offsetLeft + $('h2', el).offsetLeft + s.wide + 20, y: words.offsetTop - 10 }, k = live ? ease(p, -.02, .3) : 1;
+        clear = { x: words.offsetLeft + $('h2', el).offsetLeft + s.wide + 20, y: words.offsetTop - 10 }, k = live ? ease(p, -.04, .6) : 1;
       // It faces you until the pointer comes near: `over` is 1 on the medal and fades out across its ring of dots.
       const box = s.canvas.getBoundingClientRect(), mx = (me.px - box.left - x) / d, my = (me.py - box.top - y) / d, over = me.on ? 1 - ease(Math.hypot(mx, my), .5, .82) : 0,
         to = { x: mix(.25 + .5 * ease(p, .25, 1), clamp((mx || 0) + .5, -.1, 1.1), over), y: mix(.15, clamp((my || 0) + .5, -.1, 1.1), over) };
@@ -236,7 +236,7 @@ scene('medal', el => {
       const a = Math.atan2(light.y - .5, light.x - .5), R = d / 2;
       const pitch = d / 38;
       for (let n = 0; n < 9; n++) {
-        const r = R + pitch * (1.35 + n), many = Math.round(2 * Math.PI * r / pitch), out = live ? ease(p, .1 + n * .022, .28 + n * .022) : 1; if (!out) continue;
+        const r = R + pitch * (1.35 + n), many = Math.round(2 * Math.PI * r / pitch), out = live ? ease(p, .2 + n * .036, .56 + n * .036) : 1; if (!out) continue;
         for (let i = 0; i < many; i++) {
           const b = i / many * 2 * Math.PI + n * .5 / many * 6.283, near = .5 + .5 * Math.cos(b - a), px = x + Math.cos(b) * r, py = y + Math.sin(b) * r, free = Math.max(clamp((px - clear.x) / 90), clamp((clear.y - py) / 60)), q = pitch * .43 * (1 - n / 9.5) * (.42 + .75 * near) * out * (1 + .12 * Math.sin(t * 1.6 - n * .8));
           if (!free) continue; c.globalAlpha = (.34 + .66 * near) * (1 - n / 11) * free; c.fillStyle = '#d9bc83'; c.beginPath(); c.arc(px, py, q, 0, 7); c.fill();
